@@ -13,7 +13,7 @@ Imagine este sistema como uma **Fábrica Inteligente de Informação**.
 ## 🧠 A "Mágica" do Banco de Dados (PL/SQL)
 
 O grande diferencial deste projeto é que não usamos o Java para fazer contas difíceis. Deixamos o Banco de Dados (Oracle) fazer o trabalho pesado. Veja o que ele faz automaticamente:
-
+![alt text](images/image3.png)
 ### 1. Separa o "Joio do Trigo" (Qualidade de Dados)
 Assim que os dados chegam, o sistema verifica:
 *   ❌ A pessoa tem 200 anos? (Idade Inválida)
@@ -65,6 +65,7 @@ O sistema fica "parado" esperando seu comando. Para começar a processar dados:
     docker attach elt-app
     ```
 3.  Vai aparecer um menu. Digite **`1`** e aperte **Enter**.
+![alt text](images/image1.png)
 4.  **Olhe para o Grafana!** Os gráficos vão começar a subir na hora.
 
 ---
@@ -85,6 +86,7 @@ Para quem entende de programação, aqui está o que está rodando "debaixo do c
 ### ❓ Dúvidas Comuns
 
 **"O gráfico está vazio!"**
+![alt text](images/image2.png)
 R: Você precisa rodar o passo 3 ("Fazer a Mágica Acontecer"). Se não mandar processar, não tem dados.
 
 **"Deu erro no começo, mas depois funcionou."**
