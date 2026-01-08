@@ -1,0 +1,55 @@
+version: '3.8'
+
+services:
+  oracle-db:
+    image: gvenzl/oracle-xe:21-slim-faststart
+    container_name: oracle-elt-db
+    ports:
+      - "1521:1521"
+    environment:
+      - ORACLE_PASSWORD=password
+      - APP_USER=system
+      - APP_USER_PASSWORD=password
+    volumes:
+      - oracle_data:/opt/oracle/oradata
+
+  elt-app:
+    build: .
+    container_name: elt-app
+    depends_on:
+      - oracle-db
+    environment:
+      # Override the hardcoded JDBC URL in DatabaseManager (needs code change to read env var, doing it next)
+      - DB_URL=jdbc:oracle:thin:@//oracle-db:1521/XEPDB1
+      - DB_USER=system
+      - DB_PASSWORD=password
+    stdin_open: true # For interactive CLI
+    tty: true
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: elt-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - ./alert_rules.yml:/etc/prometheus/alert_rules.yml
+    ports:
+      - "9090:9090"
+    depends_on:
+      - elt-app
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: elt-grafana
+    ports:
+      - "3000:3000"
+    depends_on:
+      - prometheus
+    volumes:
+      - ./grafana/provisioning/datasources:/etc/grafana/provisioning/datasources
+      - ./grafana/provisioning/dashboards:/etc/grafana/provisioning/dashboards
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+      - GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH=/etc/grafana/provisioning/dashboards/json/dashboard.json
+
+volumes:
+  oracle_data:

@@ -1,0 +1,67 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ----------------------< com.elt:high-volume-elt >-----------------------
+[INFO] Building high-volume-elt 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ high-volume-elt ---
+[INFO] Deleting D:\codes\elt_pl-sql-java\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ high-volume-elt ---
+[INFO] Copying 2 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ high-volume-elt ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 4 source files with javac [debug target 21] to target\classes
+[INFO] -------------------------------------------------------------
+[WARNING] COMPILATION WARNING : 
+[INFO] -------------------------------------------------------------
+[WARNING] location of system modules is not set in conjunction with -source 21
+  not setting the location of system modules may lead to class files that cannot run on JDK 21
+    --release 21 is recommended instead of -source 21 -target 21 because it sets the location of system modules automatically
+[INFO] 1 warning
+[INFO] -------------------------------------------------------------
+[INFO] -------------------------------------------------------------
+[ERROR] COMPILATION ERROR : 
+[INFO] -------------------------------------------------------------
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[27,19] cannot find symbol
+  symbol:   class Counter
+  location: class com.elt.IngestionService
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[28,19] cannot find symbol
+  symbol:   class Counter
+  location: class com.elt.IngestionService
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[29,19] cannot find symbol
+  symbol:   class Timer
+  location: class com.elt.IngestionService
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[30,19] cannot find symbol
+  symbol:   class Timer
+  location: class com.elt.IngestionService
+[INFO] 4 errors 
+[INFO] -------------------------------------------------------------
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  1.304 s
+[INFO] Finished at: 2026-01-07T23:33:50-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.11.0:compile (default-compile) on project high-volume-elt: Compilation failure: Compilation failure: 
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[27,19] cannot find symbol
+[ERROR]   symbol:   class Counter
+[ERROR]   location: class com.elt.IngestionService
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[28,19] cannot find symbol
+[ERROR]   symbol:   class Counter
+[ERROR]   location: class com.elt.IngestionService
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[29,19] cannot find symbol
+[ERROR]   symbol:   class Timer
+[ERROR]   location: class com.elt.IngestionService
+[ERROR] /D:/codes/elt_pl-sql-java/src/main/java/com/elt/IngestionService.java:[30,19] cannot find symbol
+[ERROR]   symbol:   class Timer
+[ERROR]   location: class com.elt.IngestionService
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

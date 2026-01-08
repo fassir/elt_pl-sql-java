@@ -1,0 +1,29 @@
+groups:
+  - name: elt_alerts
+    rules:
+      - alert: HighErrorRate
+        expr: rate(elt_ingestion_errors_total[1m]) > 0
+        for: 10s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Alta Taxa de Erros detectada"
+          description: "A ingestão na staging está falhando ({{ $value }} erros/s)."
+
+      - alert: IngestionStalled
+        expr: rate(elt_ingestion_success_total[1m]) == 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Ingestão Estagnada"
+          description: "Nenhum dado processado no último minuto."
+
+      - alert: SlowDatabase
+        expr: elt_db_insert_latency_seconds_max > 0.5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Banco de Dados Lento"
+          description: "Inserção no BD demorando > 500ms."

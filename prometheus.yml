@@ -1,0 +1,11 @@
+global:
+  scrape_interval: 5s
+
+rule_files:
+  - "alert_rules.yml"
+
+scrape_configs:
+  - job_name: 'elt-app'
+    metrics_path: '/metrics'
+    static_configs:
+      - targets: ['elt-app:8080']
